@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="হঠাৎ সংঘ - বাংলা সংস্কৃতি ও সম্প্রদায়ের ক্লাব। ইভেন্ট, গ্যালারি ও সদস্যতা">
+    <meta name="keywords" content="হঠাৎ সংঘ, বাংলা, সংস্কৃতি, ক্লাব, hathat sangh">
+    <meta name="author" content="হঠাৎ সংঘ">
+    <meta name="theme-color" content="#c41e3a">
+    <title>হঠাৎ সংঘ | বাংলা সংস্কৃতি ও সম্প্রদায়</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: #1a0f0c;
+            --darker: #0f0806;
+            --indigo: #c41e3a;
+            --indigo-light: #e63950;
+            --green: #006a4e;
+            --gold: #f4c430;
+            --cream: #fff8e7;
+            --white: #ffffff;
+            --gray: #e8ddd4;
+            --gray-dark: #6b5a52;
+            --glass: rgba(255, 248, 231, 0.06);
+            --glass-border: rgba(244, 196, 48, 0.2);
+            --success: #4ade80;
+            --error: #ff4444;
+            --warning: #fbbf24;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'DM Sans', sans-serif;
+            background: linear-gradient(160deg, var(--dark) 0%, #2a1510 45%, #0d1f18 100%);
+            color: var(--white);
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        .cultural-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            overflow: hidden;
+        }
+
+        .cultural-bg-slide {
+            position: absolute;
+            inset: -5%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            animation: culturalKenBurns 30s ease-in-out infinite;
+            will-change: opacity, transform;
+        }
+
+        .cultural-bg-slide:nth-child(1) {
+            background-image: url('assets/tradition-bg.png'), url('https://images.unsplash.com/photo-1605218457378-3635eca54879?w=1920&q=80');
+            animation-delay: 0s;
+        }
+
+        .cultural-bg-slide:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1920&q=80');
+            animation-delay: 10s;
+        }
+
+        .cultural-bg-slide:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1920&q=80');
+            animation-delay: 20s;
+        }
+
+        @keyframes culturalKenBurns {
+            0%, 6% { opacity: 0; transform: scale(1.08); }
+            10%, 30% { opacity: 0.42; transform: scale(1); }
+            36%, 100% { opacity: 0; transform: scale(1.05); }
+        }
+
+        .cultural-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(15, 8, 6, 0.92) 0%, rgba(26, 15, 12, 0.75) 35%, rgba(13, 31, 24, 0.88) 100%),
+                radial-gradient(ellipse at 20% 0%, rgba(196, 30, 58, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(0, 106, 78, 0.12) 0%, transparent 45%);
+        }
+
+        .bengali-pattern {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.06;
+            background-image:
+                radial-gradient(circle at 10% 20%, var(--gold) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, var(--green) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .alpana-border {
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--gold) 0 12px,
+                transparent 12px 20px,
+                var(--indigo) 20px 32px,
+                transparent 32px 40px,
+                var(--green) 40px 52px,
+                transparent 52px 60px
+            );
+            margin: 0 auto 2rem;
+            max-width: 200px;
+            border-radius: 2px;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--indigo), var(--gold)); border-radius: 5px; }
+
+        /* LOADING SCREEN */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOutLoading 0.6s ease-out 2s forwards;
+        }
+
+        .loading-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes fadeOutLoading {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--indigo), var(--gold));
+            width: 0%;
+            z-index: 1000;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 106, 78, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(244, 196, 48, 0.06) 0%, transparent 40%);
+            animation: gradientShift 15s ease infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background: 
+                    radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.12) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(0, 106, 78, 0.08) 0%, transparent 50%);
+            }
+            50% {
+                background: 
+                    radial-gradient(circle at 80% 20%, rgba(196, 30, 58, 0.12) 0%, transparent 50%),
+                    radial-gradient(circle at 20% 80%, rgba(244, 196, 48, 0.08) 0%, transparent 50%);
+            }
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 8, 6, 0.85);
+            backdrop-filter: blur(24px) saturate(1.2);
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, var(--green), var(--gold), var(--indigo)) 1;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+
+        .nav-brand-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.35rem;
+        }
+
+        .nav-social {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 3.25rem;
+        }
+
+        .nav-social a {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(196, 30, 58, 0.25);
+            border: 1px solid rgba(244, 196, 48, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        .nav-social a:hover {
+            background: var(--indigo);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            height: 52px;
+            width: auto;
+            border-radius: 8px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(196, 30, 58, 0.35));
+        }
+
+        .nav-logo-text {
+            font-family: 'Hind Siliguri', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold), var(--cream));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-logo {
+            width: min(280px, 70vw);
+            height: auto;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            animation: fadeInUp 1s ease-out;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+        }
+
+        .loading-logo-img {
+            width: 120px;
+            height: auto;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--indigo), var(--gold));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-user {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--indigo);
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(10px, 10px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(196, 30, 58, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 3rem 2.5rem;
+            background: rgba(15, 8, 6, 0.55);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 231, 0.08);
+            max-width: 720px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--indigo), var(--gold), var(--indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--gray);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--indigo));
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(92, 79, 255, 0.4); }
+        .cta-btn:hover::before { left: 0; }
+
+        /* SECTIONS */
+        .page-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .page-section > .section-card {
+            background: rgba(15, 8, 6, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .btn-secondary {
+            padding: 0.8rem 1.5rem;
+            background: rgba(92, 79, 255, 0.2);
+            border: 2px solid var(--indigo);
+            color: var(--indigo);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: var(--indigo);
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(92, 79, 255, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(92, 79, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-caption {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-gallery, .empty-events {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray-dark);
+        }
+
+        /* EVENTS */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+
+        .event-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideInCard 0.6s ease-out;
+        }
+
+        @keyframes slideInCard {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--indigo), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            border-color: var(--indigo);
+            box-shadow: 0 15px 40px rgba(92, 79, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .event-card:hover::before { transform: scaleX(1); }
+
+        .featured-event {
+            border-color: rgba(244, 196, 48, 0.45);
+            box-shadow: 0 12px 40px rgba(196, 30, 58, 0.2);
+        }
+
+        .event-date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .event-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .event-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .event-card-cover {
+            margin: -2rem -2rem 1rem -2rem;
+            border-radius: 15px 15px 0 0;
+            overflow: hidden;
+            max-height: 200px;
+        }
+
+        .event-card-cover img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(92, 79, 255, 0.3);
+        }
+
+        /* ABOUT */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--indigo);
+        }
+
+        .bengali-text {
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            line-height: 2;
+            margin: 1rem 0;
+            color: var(--cream);
+        }
+
+        .story-block {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.08), rgba(0, 106, 78, 0.08));
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--indigo);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .role-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .role-badge.founder {
+            background: rgba(196, 30, 58, 0.25);
+            color: var(--gold);
+            border: 1px solid var(--indigo);
+        }
+
+        .role-badge.member {
+            background: rgba(0, 106, 78, 0.25);
+            color: #7dffc8;
+            border: 1px solid var(--green);
+        }
+
+        .about-text p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            border-color: var(--indigo);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+
+        .team-scroll::-webkit-scrollbar { height: 8px; }
+        .team-scroll::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 4px; }
+
+        .member-card {
+            flex: 0 0 200px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .member-card:hover {
+            border-color: var(--indigo);
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .member-name { font-weight: 700; margin-bottom: 0.3rem; }
+        .member-role { color: var(--indigo); font-size: 0.85rem; }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .footer-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--indigo), var(--gold), transparent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--indigo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--indigo);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--indigo);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(92, 79, 255, 0.4);
+        }
+
+        .footer-text {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+        }
+
+        /* BUTTONS */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(92, 79, 255, 0.4);
+        }
+
+        .back-to-top.show {
+            display: flex;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-to-top:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(92, 79, 255, 0.5); }
+
+        .admin-toggle {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), #c9a842);
+            color: var(--dark);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(240, 192, 96, 0.4);
+        }
+
+        .admin-toggle:hover { transform: scale(1.1); }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1f1210 0%, #120a08 100%);
+            border-right: 2px solid rgba(244, 196, 48, 0.25);
+            z-index: 2000;
+            transform: translateX(-105%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5);
+            visibility: hidden;
+        }
+
+        .admin-panel.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .panel-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            color: var(--indigo);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-panel:hover { transform: rotate(90deg); }
+
+        .panel-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--glass-border);
+            overflow-x: auto;
+        }
+
+        .panel-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            min-width: 120px;
+        }
+
+        .panel-tab.active {
+            color: var(--indigo);
+            border-bottom-color: var(--indigo);
+        }
+
+        .panel-content {
+            padding: 2rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--indigo);
+            box-shadow: 0 0 15px rgba(92, 79, 255, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--gray-dark);
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #ff4444;
+            color: var(--white);
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 1rem;
+            background: rgba(92, 79, 255, 0.2);
+            border: 2px dashed var(--indigo);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--indigo);
+            font-weight: 600;
+        }
+
+        .file-input-label:hover { background: rgba(92, 79, 255, 0.3); }
+
+        .admin-items { margin-top: 1.5rem; }
+
+        .admin-item {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .admin-item-info { flex: 1; }
+        .admin-item-title { font-weight: 700; margin-bottom: 0.3rem; }
+        .admin-item-detail { font-size: 0.85rem; color: var(--gray-dark); }
+
+        .btn-delete {
+            padding: 0.4rem 0.8rem;
+            background: #ff4444;
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background: #ff2222;
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .overlay.show {
+            display: block;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--indigo);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            color: var(--white);
+            z-index: 3000;
+            animation: toastSlide 0.3s ease-out;
+            max-width: 300px;
+        }
+
+        @keyframes toastSlide {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--error); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            z-index: 3000;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .modal.show { display: block; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 2999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .modal-overlay.show {
+            display: block;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .qr-code-container {
+            text-align: center;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .qr-code-container canvas { max-width: 100%; }
+
+        /* BLOG SECTION */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            border-color: var(--indigo);
+            transform: translateY(-5px);
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--indigo), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-card-content {
+            padding: 1.5rem;
+        }
+
+        .blog-card-date {
+            color: var(--indigo);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card-excerpt {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--indigo);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* NEWSLETTER */
+        .newsletter-section {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .newsletter-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--white);
+        }
+
+        .newsletter-form button {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .newsletter-form button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .newsletter-status {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+            min-height: 1.25rem;
+        }
+
+        .mobile-menu { display: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu {
+                display: flex;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 15, 0.95);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--glass-border);
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            .mobile-menu.active { max-height: 300px; }
+            .mobile-menu a {
+                padding: 1rem 2rem;
+                border-bottom: 1px solid var(--glass-border);
+                color: var(--white);
+                text-decoration: none;
+            }
+            .about-content { grid-template-columns: 1fr; }
+            .admin-panel { max-width: 100%; }
+            .toast { left: 20px; right: 20px; max-width: none; }
+            .back-to-top { bottom: 120px; }
+            .admin-toggle { bottom: 180px; }
+        }
+
+        @media (max-width: 480px) {
+            nav { padding: 0.75rem 1rem; }
+            .nav-logo-img { height: 40px; }
+            .nav-logo-text { font-size: 1.1rem; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .events-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 1.5rem; }
+            .modal { max-width: 90%; padding: 1.5rem; }
+            .newsletter-form { flex-direction: column; }
+        }
+
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrap input {
+            width: 100%;
+            padding-right: 3rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.25rem;
+        }
+
+        .photo-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .photo-preview img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--glass-border);
+        }
+
+        #galleryUploadBtn {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-only-hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+            margin-bottom: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <img src="logo.png" alt="হঠাৎ সংঘ" class="loading-logo-img">
+    </div>
+
+    <div class="scroll-progress"></div>
+    <div class="cultural-bg" aria-hidden="true">
+        <div class="cultural-bg-slide"></div>
+        <div class="cultural-bg-slide"></div>
+        <div class="cultural-bg-slide"></div>
+    </div>
+    <div class="cultural-vignette" aria-hidden="true"></div>
+    <div class="animated-bg"></div>
+    <div class="bengali-pattern"></div>
+
+    <nav>
+        <div class="nav-brand-wrap">
+            <div class="nav-brand" onclick="scrollToSection('hero')">
+                <img src="logo.png" alt="হঠাৎ সংঘ লোগো" class="nav-logo-img">
+                <span class="nav-logo-text">হঠাৎ সংঘ</span>
+            </div>
+            <div class="nav-social">
+                <a href="https://chat.whatsapp.com/DzQtEQTqtrK6M9hUQVqLW5" target="_blank" rel="noopener" title="WhatsApp গ্রুপ"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/share/1Gnhdrgb2s/" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="mailto:hathatsangha2016@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">হোম</a></li>
+            <li><a href="#gallery">গ্যালারি</a></li>
+            <li><a href="#blog">সংবাদ</a></li>
+            <li><a href="#events">ইভেন্ট</a></li>
+            <li><a href="#about">আমাদের সম্পর্কে</a></li>
+        </ul>
+        <div class="nav-user">
+            <div class="user-avatar" id="userAvatar" title="User Profile" onclick="showUserProfile()">?</div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#hero" onclick="closeMobileMenu()">হোম</a>
+            <a href="#gallery" onclick="closeMobileMenu()">গ্যালারি</a>
+            <a href="#blog" onclick="closeMobileMenu()">সংবাদ</a>
+            <a href="#events" onclick="closeMobileMenu()">ইভেন্ট</a>
+            <a href="#about" onclick="closeMobileMenu()">আমাদের সম্পর্কে</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <div class="alpana-border"></div>
+            <img src="logo.png" alt="হঠাৎ সংঘ" class="hero-logo">
+            <h1>হঠাৎ সংঘ</h1>
+            <p><span class="typewriter">প্রতি বছর সরস্বতী পূজা · ২০১৬ থেকে</span></p>
+            <button class="cta-btn" onclick="scrollToSection('events')">
+                ইভেন্ট দেখুন <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="gallery" class="page-section">
+        <h2 class="section-title">গ্যালারি</h2>
+        <div class="alpana-border"></div>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button class="btn-secondary" id="galleryUploadBtn" style="display: none;" onclick="quickGalleryUpload()">
+                <i class="fas fa-cloud-upload-alt"></i> ছবি আপলোড (অ্যাডমিন)
+            </button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="empty-gallery"><p><i class="fas fa-image"></i> এখনও কোনো ছবি নেই। অ্যাডমিন লগইন করে আপলোড করুন।</p></div>
+        </div>
+    </section>
+
+    <section id="blog" class="page-section">
+        <h2 class="section-title">সর্বশেষ সংবাদ</h2>
+        <div class="blog-grid" id="blogGrid"></div>
+    </section>
+
+    <section id="events" class="page-section">
+        <h2 class="section-title">আসন্ন ইভেন্ট</h2>
+        <p style="text-align: center; color: var(--gray); max-width: 640px; margin: -1.5rem auto 2rem;">প্রধান আয়োজন: বার্ষিক <strong>সরস্বতী পূজা</strong> · আরও ইভেন্ট শীঘ্রই যোগ হবে</p>
+        <div class="events-grid" id="eventsGrid">
+            <div class="empty-events"><p><i class="fas fa-calendar"></i> এখনও কোনো ইভেন্ট যোগ হয়নি।</p></div>
+        </div>
+    </section>
+
+    <section id="about" class="page-section">
+        <h2 class="section-title">আমাদের সম্পর্কে</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>আমাদের গল্প</h3>
+                <div class="story-block">
+                    <p class="bengali-text"><strong>হঠাৎ সংঘ</strong> ২০১৬ সাল থেকে একটি বাংলা সাংস্কৃতিক সম্প্রদায়। আমাদের প্রধান ও ঐতিহ্যবাহী আয়োজন—প্রতি বছরের <strong>সরস্বতী পূজা</strong>। মা সরস্বতীর আশীর্বাদে শিক্ষা, সঙ্গীত, আরতি ও সম্প্রদায়ের মিলন আমরা একসাথে পালন করি।</p>
+                </div>
+                <div class="story-block">
+                    <p class="bengali-text">সরস্বতী পূজা ছাড়াও ভবিষ্যতে আরও সাংস্কৃতিক সন্ধ্যা, উৎসব ও সামাজিক কার্যক্রম যোগ করা হবে—সব খবর <strong>আসন্ন ইভেন্ট</strong> বিভাগে জানানো হবে।</p>
+                </div>
+                <div class="story-block">
+                    <p class="bengali-text">হঠাৎ সংঘ মানে হঠাৎ করে নয়—হৃদয় থেকে গড়ে ওঠা বন্ধুত্ব, সেবা ও উৎসবের বন্ধন। আপনিও আমাদের সঙ্গে যুক্ত হয়ে এই ঐতিহ্য বহন করতে পারেন।</p>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number"><span class="counter" data-target="450">0</span>+</div>
+                    <div class="stat-label">সক্রিয় সদস্য</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number"><span class="counter" data-target="128">0</span>+</div>
+                    <div class="stat-label">আয়োজিত ইভেন্ট</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number"><span class="counter" data-target="8">0</span></div>
+                    <div class="stat-label">বছরের পথচলা</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number"><span class="counter" data-target="12000">0</span>+</div>
+                    <div class="stat-label">অংশগ্রহণকারী</div>
+                </div>
+            </div>
+        </div>
+        <h3 class="section-title" style="margin-top: 4rem; font-size: 2rem;">প্রতিষ্ঠাতা ও সদস্য</h3>
+<p style="text-align: center; color: var(--gray); margin: -2rem 0 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">অক্ষর চিহ্ন = নামের প্রথম অক্ষর</p>
+        <div class="team-scroll" id="teamScroll"></div>
+    </section>
+
+    <section id="newsletter" class="page-section">
+        <div class="newsletter-section">
+            <h3><i class="fas fa-envelope"></i> আপডেট পান</h3>
+            <p style="color: var(--gray); margin-bottom: 1rem;">সরস্বতী পূজা ও নতুন ইভেন্টের খবর ইমেইলে পান</p>
+            <form class="newsletter-form" id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+                <input type="email" name="email" placeholder="আপনার ইমেইল" required id="newsletterEmail" autocomplete="email">
+                <button type="submit" id="newsletterSubmitBtn"><i class="fas fa-paper-plane"></i> সাবস্ক্রাইব</button>
+            </form>
+            <p id="newsletterStatus" class="newsletter-status" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <footer>
+            <div class="footer-gradient"></div>
+            <div class="social-links" style="margin-top: 2rem;">
+                <a href="https://chat.whatsapp.com/DzQtEQTqtrK6M9hUQVqLW5" target="_blank" title="WhatsApp গ্রুপ" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/share/1Gnhdrgb2s/" target="_blank" title="Facebook" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                <a href="mailto:hathatsangha2016@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="footer-text">
+                <p>&copy; ২০২৬ হঠাৎ সংঘ · প্রতিষ্ঠা ২০১৬ · সর্বস্বত্ব সংরক্ষিত</p>
+                <p style="font-size: 0.85rem; color: var(--gray-dark); margin-top: 0.75rem;">Website developed by Shan Baidya</p>
+            </div>
+        </footer>
+    </section>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+    <button class="admin-toggle" id="adminToggle" title="Admin Panel"><i class="fas fa-lock"></i></button>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="admin-panel" id="adminPanel">
+        <div class="panel-header">
+            <h2>অ্যাডমিন নিয়ন্ত্রণ</h2>
+            <button class="close-panel" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="panel-tabs">
+            <button type="button" class="panel-tab active" data-tab="photos" onclick="switchAdminTab('photos')"><i class="fas fa-image"></i> Photos</button>
+            <button type="button" class="panel-tab" data-tab="events" onclick="switchAdminTab('events')"><i class="fas fa-calendar"></i> Events</button>
+            <button type="button" class="panel-tab" data-tab="blog" onclick="switchAdminTab('blog')"><i class="fas fa-pen-fancy"></i> News</button>
+            <button type="button" class="panel-tab" data-tab="stats" onclick="switchAdminTab('stats')"><i class="fas fa-chart-bar"></i> Stats</button>
+            <button type="button" class="panel-tab" data-tab="backup" onclick="switchAdminTab('backup')"><i class="fas fa-database"></i> Backup</button>
+        </div>
+        <div class="panel-content">
+            <div id="photosTab" class="tab-content active">
+                <div class="form-group">
+                    <label>গ্যালারিতে ছবি আপলোড</label>
+                    <input type="file" id="photoInput" accept="image/*" multiple style="display: none;">
+                    <label class="file-input-label" for="photoInput"><i class="fas fa-cloud-upload-alt"></i> ছবি বেছে নিন (একাধিক)</label>
+                    <div id="photoPreview" class="photo-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>ছবির ক্যাপশন</label>
+                    <input type="text" id="photoCaption" placeholder="যেমন: পহেলা বৈশাখ ২০২৬">
+                </div>
+                <button type="button" class="btn-primary" onclick="uploadPhoto()"><i class="fas fa-check"></i> ওয়েবসাইটে যোগ করুন</button>
+                <div class="admin-items" id="adminPhotos"></div>
+            </div>
+
+            <div id="eventsTab" class="tab-content">
+                <form id="adminEventForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>ইভেন্টের নাম <span style="color:var(--gold);">*</span></label>
+                    <input type="text" id="eventName" name="eventName" required minlength="2" maxlength="200" placeholder="যেমন: সরস্বতী পূজা ২০২৬" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>তারিখ <span style="color:var(--gold);">*</span></label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label>ইভেন্ট ছবি (ঐচ্ছিক — বড় হলে স্বয়ং ছোট হয়)</label>
+                    <input type="file" id="eventImageInput" accept="image/*" style="display: none;">
+                    <label class="file-input-label" for="eventImageInput"><i class="fas fa-image"></i> ছবি বেছে নিন</label>
+                    <div id="eventImagePreview" class="photo-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>বিবরণ <span style="color:var(--gold);">*</span></label>
+                    <textarea id="eventDescription" name="eventDescription" required minlength="3" rows="4" placeholder="পূজার বিবরণ, সময়, স্থান..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>রেজিস্ট্রেশন লিংক (ঐচ্ছিক)</label>
+                    <input type="text" id="eventFormUrl" name="eventFormUrl" placeholder="ফেসবুক বা ফর্ম লিংক (খালি থাকলে ফেসবুক ব্যবহার হবে)" autocomplete="off">
+                </div>
+                <button type="button" class="btn-primary" onclick="addNewEvent()"><i class="fas fa-plus"></i> ইভেন্ট যোগ করুন</button>
+                </form>
+                <p id="eventSaveHint" class="newsletter-status" style="margin-top:0.75rem;color:var(--gray);"></p>
+                <div class="admin-items" id="adminEvents"></div>
+            </div>
+
+            <div id="blogTab" class="tab-content">
+                <form id="adminBlogForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>শিরোনাম <span style="color:var(--gold);">*</span></label>
+                    <input type="text" id="blogTitle" name="blogTitle" required minlength="2" maxlength="200" placeholder="সংবাদের শিরোনাম" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>সংবাদ ছবি (ঐচ্ছিক)</label>
+                    <input type="file" id="blogImageInput" accept="image/*" style="display: none;">
+                    <label class="file-input-label" for="blogImageInput"><i class="fas fa-image"></i> ছবি বেছে নিন</label>
+                    <div id="blogImagePreview" class="photo-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>বিবরণ <span style="color:var(--gold);">*</span></label>
+                    <textarea id="blogContent" name="blogContent" required minlength="5" rows="5" placeholder="সংবাদের বিস্তারিত লিখুন..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>আইকন (ছবি না থাকলে)</label>
+                    <input type="text" id="blogIcon" name="blogIcon" placeholder="যেমন: 🎵" maxlength="4">
+                </div>
+                <button type="button" class="btn-primary" onclick="createBlogPost()"><i class="fas fa-plus"></i> প্রকাশ করুন</button>
+                </form>
+                <p id="blogSaveHint" class="newsletter-status" style="margin-top:0.75rem;color:var(--gray);"></p>
+                <div class="admin-items" id="adminBlogs"></div>
+            </div>
+
+            <div id="statsTab" class="tab-content">
+                <h3 style="margin-bottom: 1rem;">Site Statistics</h3>
+                <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Photos:</span><strong id="statPhotos">0</strong></div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Events:</span><strong id="statEvents">0</strong></div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Posts:</span><strong id="statBlogs">0</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Subscribers:</span><strong id="statSubscribers">0</strong></div>
+                </div>
+            </div>
+
+            <div id="backupTab" class="tab-content">
+                <h3 style="margin-bottom: 0.5rem;">ক্লাউড সিঙ্ক (লাইভ ওয়েবসাইট)</h3>
+                <p id="cloudSyncHelp" class="newsletter-status" style="margin-bottom: 1rem; color: var(--gray); line-height: 1.5;">
+                    ব্রাউজারের নিজস্ব মেমোরিতে সেভ করলে শুধু সেই কম্পিউটারে দেখা যায়। ইন্টারনেটে সবার জন্য একই ইভেন্ট দেখাতে একটি বিনামূল্যের <strong>Supabase</strong> ডাটাবেস চালান, <code>supabase-setup.sql</code> ফাইলটি SQL Editor-এ রান করুন, একজন অ্যাডমিন ইউজার তৈরি করুন, তারপর উপরের <code>index.html</code>-এ প্রকল্পের URL ও anon key বসান। নিচে সেই ইমেইল/পাসওয়ার্ড দিয়ে «সার্ভারে লগইন» করুন—তারপর ইভেন্ট/ছবি সেভ হলে সার্ভারে চলে যাবে।
+                </p>
+                <div class="form-group" id="cloudLoginBlock" style="display: none;">
+                    <label>Supabase অ্যাডমিন ইমেইল</label>
+                    <input type="email" id="cloudSupabaseEmail" autocomplete="username" placeholder="admin@yourdomain.com">
+                </div>
+                <div class="form-group" id="cloudPasswordBlock" style="display: none;">
+                    <label>Supabase অ্যাডমিন পাসওয়ার্ড</label>
+                    <input type="password" id="cloudSupabasePassword" autocomplete="current-password" placeholder="Authentication-এ যোগ করা পাসওয়ার্ড">
+                </div>
+                <p id="cloudSessionStatus" class="newsletter-status" style="margin-bottom: 0.75rem; color: var(--gold);"></p>
+                <button type="button" class="btn-primary" id="cloudLoginBtn" style="display: none; margin-bottom: 0.5rem;" onclick="submitCloudLogin()"><i class="fas fa-cloud"></i> সার্ভারে লগইন</button>
+                <button type="button" class="btn-secondary" id="cloudLogoutBtn" style="display: none; width: 100%; margin-bottom: 1rem;" onclick="cloudLogout()"><i class="fas fa-sign-out-alt"></i> ক্লাউড লগআউট</button>
+
+                <h3 style="margin-bottom: 1rem;">Data Management</h3>
+                <button class="btn-primary" onclick="exportData()" style="margin-bottom: 0.5rem;"><i class="fas fa-download"></i> Export Data</button>
+                <button class="btn-primary" onclick="document.getElementById('importFile').click()" style="margin-bottom: 0.5rem;"><i class="fas fa-upload"></i> Import Data</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                <button class="btn-primary" onclick="generateReport()" style="margin-bottom: 0.5rem;"><i class="fas fa-file-export"></i> Generate Report</button>
+                <button class="btn-delete" onclick="clearAllData()" style="width: 100%; margin-top: 1rem;"><i class="fas fa-trash"></i> Clear All Data</button>
+            </div>
+
+            <button class="btn-logout" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal" id="eventModal">
+        <h2 id="eventModalTitle">Event Details</h2>
+        <div id="eventModalContent"></div>
+        <button class="btn-primary" onclick="closeModal()" style="margin-top: 1rem;">Close</button>
+    </div>
+
+    <div class="modal" id="userProfileModal">
+        <button class="close-panel" onclick="closeModal()" style="float: right;"><i class="fas fa-times"></i></button>
+        <div id="userProfileContent"></div>
+    </div>
+
+    <div class="modal" id="adminLoginModal" style="min-width: 350px;">
+        <h2 style="margin-bottom: 1.5rem; text-align: center;"><i class="fas fa-lock"></i> অ্যাডমিন প্রবেশ</h2>
+        <div class="form-group">
+            <label>পাসওয়ার্ড (শুধু প্রতিষ্ঠাতা)</label>
+        <div class="password-wrap">
+            <input type="password" id="adminLoginInput" placeholder="পাসওয়ার্ড লিখুন" onkeypress="if(event.key==='Enter') submitAdminLogin()" autocomplete="current-password">
+            <button type="button" class="password-toggle" onclick="togglePasswordVisibility()" aria-label="পাসওয়ার্ড দেখুন"><i class="fas fa-eye" id="passwordToggleIcon"></i></button>
+        </div>
+        </div>
+        <button class="btn-primary" onclick="submitAdminLogin()" style="margin-bottom: 0.5rem;"><i class="fas fa-sign-in-alt"></i> প্রবেশ</button>
+        <button class="btn-secondary" onclick="closeModal()" style="width: 100%;"><i class="fas fa-times"></i> বাতিল</button>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <!-- ওয়েবে সবাই একই ইভেন্ট দেখতে: Supabase প্রকল্প বানিয়ে URL ও anon key এখানে বসান। খালি থাকলে শুধু ব্রাউজারের স্থানীয় সেভ (localStorage) ব্যবহার হবে। -->
+    <script>
+        window.HATHAT_CLOUD = {
+            supabaseUrl: '',
+            supabaseAnonKey: ''
+        };
+    </script>
+
+    <script>
+        let adminLoggedIn = false;
+        let photos = [];
+        let events = [];
+        let blogPosts = [];
+        let subscribers = [];
+        let supabaseSingleton = null;
+        let cloudPublicLoaded = false;
+
+        function escapeHtml(str) {
+            if (str == null) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function readImageFileAsDataURL(file, maxBytes) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('not-image'));
+                    return;
+                }
+                if (file.size > maxBytes) {
+                    reject(new Error('too-big'));
+                    return;
+                }
+                const fr = new FileReader();
+                fr.onload = () => resolve(fr.result);
+                fr.onerror = () => reject(new Error('read-fail'));
+                fr.readAsDataURL(file);
+            });
+        }
+
+        async function compressDataUrlToJpeg(dataUrl, maxWidth, quality) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w < 1 || h < 1) {
+                            resolve(dataUrl);
+                            return;
+                        }
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#1a0f0c';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    } catch (e) {
+                        reject(e);
+                    }
+                };
+                img.onerror = () => reject(new Error('decode'));
+                img.src = dataUrl;
+            });
+        }
+
+        function previewSingleImage(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            if (!input || !preview) return;
+            preview.innerHTML = '';
+            const file = input.files && input.files[0];
+            if (!file) return;
+            readImageFileAsDataURL(file, 8 * 1024 * 1024).then(dataUrl => {
+                const img = document.createElement('img');
+                img.src = dataUrl;
+                img.alt = 'preview';
+                preview.appendChild(img);
+            }).catch(() => showToast('ছবি ৮ MB এর নিচে রাখুন', 'warning'));
+        }
+
+        const ADMIN_PASS_HASH = '9b2553b74b34de6f2fda499ecdcc528f3cf395464d9b4fdf2336d886d562043f'; // password: shan2026admin
+
+        async function verifyAdminPassword(password) {
+            const data = new TextEncoder().encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('') === ADMIN_PASS_HASH;
+        }
+
+        function requireAdmin() {
+            if (!adminLoggedIn) {
+                showToast('শুধুমাত্র অ্যাডমিন সম্পাদনা করতে পারবেন', 'error');
+                showAdminLoginModal();
+                return false;
+            }
+            return true;
+        }
+
+        function isCloudConfigured() {
+            const c = window.HATHAT_CLOUD || {};
+            return !!(String(c.supabaseUrl || '').trim() && String(c.supabaseAnonKey || '').trim());
+        }
+
+        async function initSupabaseClient() {
+            if (!isCloudConfigured()) return null;
+            if (supabaseSingleton) return supabaseSingleton;
+            const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+            const c = window.HATHAT_CLOUD;
+            const authStorage = {
+                getItem: (k) => sessionStorage.getItem(k),
+                setItem: (k, v) => sessionStorage.setItem(k, v),
+                removeItem: (k) => sessionStorage.removeItem(k)
+            };
+            supabaseSingleton = createClient(c.supabaseUrl.trim(), c.supabaseAnonKey.trim(), {
+                auth: {
+                    storage: authStorage,
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    storageKey: 'hathat-supabase-auth'
+                }
+            });
+            return supabaseSingleton;
+        }
+
+        async function hydrateSiteData() {
+            cloudPublicLoaded = false;
+            loadFromLocalStorage();
+            if (!isCloudConfigured()) {
+                ensureDefaultContent();
+                return;
+            }
+            try {
+                const sb = await initSupabaseClient();
+                if (!sb) {
+                    ensureDefaultContent();
+                    return;
+                }
+                const { data: pub, error } = await sb.from('club_site_data').select('data').eq('slug', 'public').maybeSingle();
+                if (error) throw error;
+                if (pub && pub.data != null) {
+                    cloudPublicLoaded = true;
+                    const d = pub.data;
+                    if (Array.isArray(d.photos)) photos = d.photos;
+                    if (Array.isArray(d.events)) events = d.events.map(e => ({ ...e, image: e.image || '' }));
+                    if (Array.isArray(d.blogPosts)) blogPosts = d.blogPosts.map(p => ({ ...p, image: p.image || '' }));
+                }
+                const { data: { session } } = await sb.auth.getSession();
+                if (session) {
+                    const { data: priv, error: pe } = await sb.from('club_site_data').select('data').eq('slug', 'private').maybeSingle();
+                    if (!pe && priv && priv.data && Array.isArray(priv.data.subscribers)) {
+                        subscribers = priv.data.subscribers;
+                    }
+                }
+            } catch (e) {
+                console.error('hydrateSiteData', e);
+                showToast('ক্লাউড থেকে লোড সম্পূর্ণ হয়নি—এই ব্রাউজারের ডাটা দেখাচ্ছি', 'warning');
+            }
+            ensureDefaultContent();
+        }
+
+        function persistSiteData() {
+            const full = { photos, events, blogPosts, subscribers };
+            try {
+                localStorage.setItem('hathatsengh-data', JSON.stringify(full));
+            } catch (e) {
+                console.error(e);
+                throw e;
+            }
+            if (isCloudConfigured()) {
+                pushToCloud().catch(err => console.error('pushToCloud', err));
+            }
+        }
+
+        async function pushToCloud() {
+            if (!isCloudConfigured()) return;
+            const sb = await initSupabaseClient();
+            if (!sb) return;
+            const { data: { session } } = await sb.auth.getSession();
+            if (!session) return;
+            const now = new Date().toISOString();
+            const { error } = await sb.from('club_site_data').upsert([
+                { slug: 'public', data: { photos, events, blogPosts }, updated_at: now },
+                { slug: 'private', data: { subscribers }, updated_at: now }
+            ], { onConflict: 'slug' });
+            if (error) {
+                showToast('ক্লাউডে সেভ ব্যর্থ: ' + (error.message || 'error'), 'error');
+                throw error;
+            }
+        }
+
+        function updateCloudBackupPanel() {
+            const configured = isCloudConfigured();
+            const loginBlock = document.getElementById('cloudLoginBlock');
+            const passBlock = document.getElementById('cloudPasswordBlock');
+            const loginBtn = document.getElementById('cloudLoginBtn');
+            const logoutBtn = document.getElementById('cloudLogoutBtn');
+            const statusEl = document.getElementById('cloudSessionStatus');
+            const helpEl = document.getElementById('cloudSyncHelp');
+            [loginBlock, passBlock, loginBtn].forEach(el => { if (el) el.style.display = configured ? 'block' : 'none'; });
+            if (logoutBtn) logoutBtn.style.display = 'none';
+            if (statusEl && !configured) statusEl.textContent = '';
+            if (!configured || !statusEl) return;
+            void (async () => {
+                try {
+                    const sb = await initSupabaseClient();
+                    if (!sb) {
+                        statusEl.textContent = '';
+                        return;
+                    }
+                    const { data: { session } } = await sb.auth.getSession();
+                    if (session && session.user) {
+                        statusEl.textContent = 'ক্লাউড: সংযুক্ত (' + (session.user.email || 'admin') + ') — পরিবর্তন সব ভিজিটরের কাছে পৌঁছাবে।';
+                        if (loginBtn) loginBtn.style.display = 'none';
+                        if (logoutBtn) logoutBtn.style.display = 'block';
+                    } else {
+                        statusEl.textContent = 'ক্লাউড সক্রিয়। ইভেন্ট সার্ভারে পাঠাতে Supabase অ্যাডমিন দিয়ে লগইন করুন।';
+                        if (loginBtn) loginBtn.style.display = 'block';
+                        if (logoutBtn) logoutBtn.style.display = 'none';
+                    }
+                } catch (_) {
+                    statusEl.textContent = 'ক্লাউড অবস্থা যাচাই করা যায়নি।';
+                }
+            })();
+        }
+
+        async function submitCloudLogin() {
+            const emEl = document.getElementById('cloudSupabaseEmail');
+            const pwEl = document.getElementById('cloudSupabasePassword');
+            const email = emEl ? emEl.value : '';
+            const password = pwEl ? pwEl.value : '';
+            if (!email || !password) {
+                showToast('Supabase ইমেইল ও পাসওয়ার্ড দিন', 'error');
+                return;
+            }
+            try {
+                const sb = await initSupabaseClient();
+                const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+                if (error) throw error;
+                await hydrateSiteData();
+                renderGallery();
+                renderEvents();
+                renderBlog();
+                loadAdminData();
+                updateCloudBackupPanel();
+                void pushToCloud().catch(() => {});
+                showToast('সার্ভার লগইন সফল। ডাটা সিঙ্ক হয়েছে।', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('সার্ভার লগইন ব্যর্থ: ' + (e.message || e), 'error');
+            }
+        }
+
+        async function cloudLogout() {
+            try {
+                const sb = await initSupabaseClient();
+                if (sb) await sb.auth.signOut();
+            } catch (e) { console.error(e); }
+            updateCloudBackupPanel();
+            showToast('ক্লাউড সেশন বন্ধ', 'success');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('adminLoginInput');
+            const icon = document.getElementById('passwordToggleIcon');
+            const hidden = input.type === 'password';
+            input.type = hidden ? 'text' : 'password';
+            icon.className = hidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+        }
+
+        function updateAdminChrome() {
+            const toggle = document.getElementById('adminToggle');
+            const uploadBtn = document.getElementById('galleryUploadBtn');
+            if (adminLoggedIn) {
+                toggle.innerHTML = '<i class="fas fa-user-shield"></i>';
+                toggle.title = 'অ্যাডমিন প্যানেল';
+                if (uploadBtn) uploadBtn.style.display = 'inline-flex';
+            } else {
+                toggle.innerHTML = '<i class="fas fa-lock"></i>';
+                toggle.title = 'অ্যাডমিন লগইন';
+                if (uploadBtn) uploadBtn.style.display = 'none';
+            }
+        }
+
+        
+        const DEFAULT_EVENTS = [];
+
+const DEFAULT_TEAM = [
+            { name: 'প্রতিষ্ঠাতা', role: 'নেতৃত্ব | Leadership', avatar: 'প', roleType: 'founder', bio: 'হঠাৎ সংঘের প্রতিষ্ঠাতা নেতৃত্ব—বার্ষিক সরস্বতী পূজা ও সাংস্কৃতিক ঐতিহ্য রক্ষায় প্রতিশ্রুতিবদ্ধ।', badges: ['প্রতিষ্ঠাতা'] },
+            { name: 'সদস্য ১', role: 'সদস্য | Member', avatar: 'স১', roleType: 'member', bio: 'সম্প্রদায়ের সক্রিয় সদস্য।', badges: ['সদস্য'] },
+            { name: 'সদস্য ২', role: 'সদস্য | Member', avatar: 'স২', roleType: 'member', bio: 'সম্প্রদায়ের সক্রিয় সদস্য।', badges: ['সদস্য'] },
+            { name: 'সদস্য ৩', role: 'সদস্য | Member', avatar: 'স৩', roleType: 'member', bio: 'সম্প্রদায়ের সক্রিয় সদস্য।', badges: ['সদস্য'] }
+        ];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (sessionStorage.getItem('hathat-admin') === '1') {
+                adminLoggedIn = true;
+            }
+            updateAdminChrome();
+            await hydrateSiteData();
+            initializeEventListeners();
+            renderGallery();
+            renderEvents();
+            renderBlog();
+            renderTeam();
+            animateCounters();
+            typewriterEffect();
+            loadBlogPosts();
+        });
+
+        function ensureDefaultContent() {
+            if (events.length > 0) return;
+            if (cloudPublicLoaded) return;
+            const v = localStorage.getItem('hathat-content-v3');
+            if (!v) {
+                events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+                localStorage.setItem('hathat-content-v3', '1');
+                persistSiteData();
+            } else {
+                events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+                persistSiteData();
+            }
+        }
+
+        function loadFromLocalStorage() {
+            const stored = localStorage.getItem('hathatsengh-data');
+            if (stored) {
+                try {
+                    const data = JSON.parse(stored);
+                    photos = data.photos || [];
+                    events = (data.events || []).map(e => ({ ...e, image: e.image || '' }));
+                    blogPosts = []; // Always initialize as empty - no default blog posts
+                    subscribers = data.subscribers || [];
+                } catch (e) { console.error('Load error:', e); }
+            }
+        }
+
+        function initializeEventListeners() {
+            document.getElementById('hamburger').addEventListener('click', toggleMobileMenu);
+            window.addEventListener('scroll', updateBackToTopButton);
+            document.getElementById('backToTop').addEventListener('click', () => scrollToSection('hero'));
+            document.getElementById('adminToggle').addEventListener('click', toggleAdminAccess);
+            document.getElementById('overlay').addEventListener('click', () => { resetAdminUI(); updateAdminChrome(); });
+            document.getElementById('modalOverlay').addEventListener('click', closeModal);
+            document.getElementById('photoInput').addEventListener('change', previewSelectedPhotos);
+            document.getElementById('eventImageInput').addEventListener('change', () => previewSingleImage('eventImageInput', 'eventImagePreview'));
+            document.getElementById('blogImageInput').addEventListener('change', () => previewSingleImage('blogImageInput', 'blogImagePreview'));
+        }
+
+        function quickGalleryUpload() {
+            if (!requireAdmin()) return;
+            openAdminPanel();
+            switchAdminTab('photos');
+            setTimeout(() => document.getElementById('photoInput').click(), 300);
+        }
+
+        function previewSelectedPhotos() {
+            const preview = document.getElementById('photoPreview');
+            if (!preview) return;
+            preview.innerHTML = '';
+            const files = document.getElementById('photoInput').files;
+            Array.from(files).slice(0, 6).forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = file.name;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.getElementById('hamburger').classList.remove('active');
+        }
+
+        function scrollToSection(id) {
+            closeMobileMenu();
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateBackToTopButton() {
+            const btn = document.getElementById('backToTop');
+            const progress = document.querySelector('.scroll-progress');
+            const scrolled = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrolled / docHeight) * 100;
+
+            progress.style.width = scrollPercent + '%';
+            btn.classList.toggle('show', scrolled > 300);
+        }
+
+        function toggleAdminAccess() {
+            if (adminLoggedIn) {
+                const panel = document.getElementById('adminPanel');
+                if (panel.classList.contains('open')) {
+                    closeAdminPanel();
+                } else {
+                    openAdminPanel();
+                }
+            } else {
+                showAdminLoginModal();
+            }
+        }
+
+        function showAdminLoginModal() {
+            document.getElementById('adminLoginInput').value = '';
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('adminLoginModal').classList.add('show');
+            document.getElementById('adminLoginInput').focus();
+        }
+
+        async function submitAdminLogin() {
+            const password = document.getElementById('adminLoginInput').value;
+            if (!(await verifyAdminPassword(password))) {
+                if (password) {
+                    showToast('ভুল পাসওয়ার্ড!', 'error');
+                    document.getElementById('adminLoginInput').value = '';
+                }
+                return;
+            }
+            adminLoggedIn = true;
+            sessionStorage.setItem('hathat-admin', '1');
+            closeModal();
+            openAdminPanel();
+            updateAdminChrome();
+            showToast('স্বাগতম অ্যাডমিন!', 'success');
+        }
+
+        function openAdminPanel() {
+            if (!adminLoggedIn) {
+                showAdminLoginModal();
+                return;
+            }
+            document.getElementById('adminPanel').classList.add('open');
+            document.getElementById('overlay').classList.add('show');
+            updateAdminChrome();
+            loadAdminData();
+            updateCloudBackupPanel();
+        }
+
+        function resetAdminUI() {
+            document.getElementById('adminPanel').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('modalOverlay').classList.remove('show');
+            ['eventModal', 'userProfileModal', 'adminLoginModal'].forEach(id => {
+                document.getElementById(id).classList.remove('show');
+            });
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function logoutAdmin() {
+            adminLoggedIn = false;
+            sessionStorage.removeItem('hathat-admin');
+            resetAdminUI();
+            updateAdminChrome();
+            showToast('লগআউট সম্পন্ন', 'success');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.panel-tab').forEach(t => {
+                t.classList.toggle('active', t.getAttribute('data-tab') === tabName);
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const tab = document.getElementById(tabName + 'Tab');
+            if (tab) tab.classList.add('active');
+            if (tabName === 'backup') updateCloudBackupPanel();
+        }
+
+        function uploadPhoto() {
+            if (!requireAdmin()) return;
+            const fileInput = document.getElementById('photoInput');
+            const caption = document.getElementById('photoCaption').value.trim();
+
+            if (!fileInput.files.length) {
+                showToast('একটি ছবি বেছে নিন', 'error');
+                return;
+            }
+
+            const files = Array.from(fileInput.files);
+            let done = 0;
+            files.forEach((file, index) => {
+                if (!file.type.startsWith('image/')) return;
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(file.name + ' খুব বড় (৫MB এর কম রাখুন)', 'warning');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    photos.unshift({
+                        id: Date.now() + index,
+                        src: e.target.result,
+                        caption: caption || file.name.replace(/\.[^.]+$/, '') || 'হঠাৎ সংঘ',
+                        uploadDate: new Date().toLocaleDateString('bn-BD')
+                    });
+                    done++;
+                    if (done === files.filter(f => f.type.startsWith('image/') && f.size <= 5 * 1024 * 1024).length) {
+                        persistSiteData();
+                        renderGallery();
+                        loadAdminData();
+                        fileInput.value = '';
+                        document.getElementById('photoCaption').value = '';
+                        document.getElementById('photoPreview').innerHTML = '';
+                        showToast(done + 'টি ছবি গ্যালারিতে যোগ হয়েছে!', 'success');
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function deletePhoto(id) {
+            if (!requireAdmin()) return;
+            if (confirm('Delete this photo?')) {
+                photos = photos.filter(p => p.id !== id);
+                persistSiteData();
+                renderGallery();
+                loadAdminData();
+                showToast('Photo deleted', 'success');
+            }
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (photos.length === 0) {
+                grid.innerHTML = '<div class="empty-gallery"><p><i class="fas fa-image"></i> এখনও কোনো ছবি নেই। অ্যাডমিন লগইন করে আপলোড করুন।</p></div>';
+            } else {
+                grid.innerHTML = photos.map(photo => `
+                    <div class="gallery-item">
+                        <img src="${photo.src}" alt="${photo.caption}">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">${photo.caption}</div>
+                            ${adminLoggedIn ? `<button class="btn-delete" onclick="deletePhoto(${photo.id})" style="width: 100%; margin-top: 0.5rem;"><i class="fas fa-trash"></i></button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showBlogFull(id) {
+            const p = blogPosts.find(x => x.id === id);
+            if (p) alert(p.content || '');
+        }
+
+        async function addNewEvent() {
+            const hint = document.getElementById('eventSaveHint');
+            if (hint) hint.textContent = '';
+            try {
+                if (!requireAdmin()) return;
+
+                const name = document.getElementById('eventName').value.trim();
+                const date = document.getElementById('eventDate').value;
+                const description = document.getElementById('eventDescription').value.trim();
+                let formUrl = document.getElementById('eventFormUrl').value.trim();
+                if (formUrl && !/^https?:\/\//i.test(formUrl)) {
+                    formUrl = 'https://' + formUrl.replace(/^\/+/, '');
+                }
+                const link = formUrl || 'https://www.facebook.com/share/1Gnhdrgb2s/';
+
+                if (!name || !date || !description) {
+                    showToast('নাম, তারিখ ও বিবরণ পূরণ করুন', 'error');
+                    if (hint) hint.textContent = 'উপরের * চিহ্নযুক্ত ঘরগুলো পূরণ করুন।';
+                    return;
+                }
+
+                let image = '';
+                const evImg = document.getElementById('eventImageInput');
+                if (evImg && evImg.files && evImg.files[0]) {
+                    try {
+                        let raw = await readImageFileAsDataURL(evImg.files[0], 8 * 1024 * 1024);
+                        try {
+                            image = await compressDataUrlToJpeg(raw, 1000, 0.78);
+                        } catch (ce) {
+                            image = raw;
+                        }
+                    } catch (e) {
+                        showToast('ইভেন্ট ছবি ৮ MB এর নিচে রাখুন', 'error');
+                        return;
+                    }
+                }
+
+                events.unshift({
+                    id: Date.now(),
+                    name, date, description,
+                    formUrl: link,
+                    image: image || '',
+                    createdAt: new Date().toLocaleDateString(),
+                    attendees: 0
+                });
+                try {
+                    persistSiteData();
+                } catch (e) {
+                    events.shift();
+                    showToast('সংরক্ষণ ব্যর্থ—ব্রাউজার স্টোরেজ পূর্ণ। গ্যালারি/পুরনো ইভেন্ট ছবি মুছে আবার চেষ্টা করুন।', 'error');
+                    if (hint) hint.textContent = 'ডাটা বড় হয়ে গেছে। ছবি কমান।';
+                    return;
+                }
+
+                try {
+                    renderEvents();
+                } catch (re) {
+                    console.error(re);
+                    showToast('ইভেন্ট সেভ হয়েছে কিন্তু তালিকা দেখাতে সমস্যা', 'warning');
+                }
+                loadAdminData();
+                document.getElementById('adminEventForm').reset();
+                if (evImg) evImg.value = '';
+                const prev = document.getElementById('eventImagePreview');
+                if (prev) prev.innerHTML = '';
+                showToast('ইভেন্ট যোগ হয়েছে!', 'success');
+                if (hint) hint.textContent = 'সফল। নিচে ইভেন্ট তালিকায় দেখুন বা #ইভেন্ট সেকশনে স্ক্রল করুন।';
+                if (hint && isCloudConfigured()) {
+                    try {
+                        const sb = await initSupabaseClient();
+                        if (sb) {
+                            const { data: { session } } = await sb.auth.getSession();
+                            if (!session) {
+                                hint.textContent += ' লাইভ ওয়েবে দেখাতে অ্যাডমিন → Backup → «সার্ভারে লগইন» করুন।';
+                            }
+                        }
+                    } catch (_) { /* ignore */ }
+                }
+
+                if (subscribers.length) {
+                    setTimeout(async () => {
+                        try {
+                            const eventDate = new Date(date + 'T12:00:00');
+                            const dateStr = isNaN(eventDate.getTime())
+                                ? date
+                                : eventDate.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+                            const msg = `হঠাৎ সংঘ — নতুন ইভেন্ট\n\n${name}\nতারিখ: ${dateStr}\n\n${description}\n\nরেজিস্টার/বিস্তারিত: ${link}`;
+                            await notifyAllSubscribers('Hathat Sangh — ' + name, msg);
+                            showToast('সাবস্ক্রাইবারদের ইমেইল পাঠানো হয়েছে', 'success');
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    }, 100);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('ত্রুটি: ' + (err && err.message ? err.message : 'অজানা'), 'error');
+                const h = document.getElementById('eventSaveHint');
+                if (h) h.textContent = 'পেজ রিফ্রেশ করে আবার অ্যাডমিন লগইন করুন।';
+            }
+        }
+
+        function deleteEvent(id) {
+            if (!requireAdmin()) return;
+            if (confirm('Delete this event?')) {
+                events = events.filter(e => e.id !== id);
+                persistSiteData();
+                renderEvents();
+                loadAdminData();
+                showToast('Event deleted', 'success');
+            }
+        }
+
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            if (!grid) return;
+            try {
+            if (events.length === 0) {
+                grid.innerHTML = '<div class="empty-events"><p><i class="fas fa-calendar"></i> এখনও কোনো ইভেন্ট যোগ হয়নি।</p></div>';
+            } else {
+                grid.innerHTML = events.map(event => {
+                    const d = new Date((event.date || '') + 'T12:00:00');
+                    const eventDate = isNaN(d.getTime())
+                        ? escapeHtml(event.date || '')
+                        : escapeHtml(d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }));
+                    const imgHtml = (event.image && String(event.image).startsWith('data:image'))
+                        ? `<div class="event-card-cover"><img src="${event.image.replace(/"/g, '')}" alt=""></div>`
+                        : '';
+                    const safeUrl = (event.formUrl && /^https?:\/\//i.test(event.formUrl))
+                        ? event.formUrl.replace(/"/g, '%22')
+                        : 'https://www.facebook.com/share/1Gnhdrgb2s/';
+                    return `
+                        <div class="event-card${event.featured ? ' featured-event' : ''}">
+                            ${imgHtml}
+                            ${event.featured ? '<span class="role-badge founder" style="margin-bottom:0.5rem;">বার্ষিক সরস্বতী পূজা</span>' : ''}
+                            <div class="event-date">${eventDate}</div>
+                            <h3>${escapeHtml(event.name)}</h3>
+                            <p>${escapeHtml(event.description)}</p>
+                            <div style="margin: 1rem 0; font-size: 0.9rem; color: var(--gray);">${event.attendees || 0} registered</div>
+                            <a href="${safeUrl}" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-check"></i> রেজিস্টার করুন</a>
+                            <button type="button" class="btn-primary" onclick="showEventModal(${event.id})" style="margin-top: 0.5rem; background: rgba(92, 79, 255, 0.2); color: var(--indigo); border: 1px solid var(--indigo);"><i class="fas fa-qrcode"></i> QR Code</button>
+                            ${adminLoggedIn ? `<button type="button" class="btn-delete" onclick="deleteEvent(${event.id})" style="width: 100%; margin-top: 0.5rem;"><i class="fas fa-trash"></i></button>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+            } catch (e) {
+                console.error('renderEvents', e);
+                grid.innerHTML = '<div class="empty-events"><p>ইভেন্ট দেখাতে সমস্যা। কনসোল দেখুন।</p></div>';
+            }
+        }
+
+        function showEventModal(eventId) {
+            const event = events.find(e => e.id === eventId);
+            if (!event) return;
+
+            document.getElementById('eventModalTitle').textContent = event.name;
+            const imgBlock = (event.image && String(event.image).startsWith('data:image'))
+                ? `<div style="margin:1rem 0;border-radius:8px;overflow:hidden;"><img src="${event.image.replace(/"/g, '')}" alt="" style="width:100%;max-height:220px;object-fit:cover;"></div>`
+                : '';
+            document.getElementById('eventModalContent').innerHTML = `
+                ${imgBlock}
+                <p style="color: var(--gray); margin: 1rem 0;"><strong>Date:</strong> ${escapeHtml(event.date)}</p>
+                <p style="color: var(--gray); margin: 1rem 0;"><strong>Description:</strong> ${escapeHtml(event.description)}</p>
+                <div id="qrcode-${eventId}" style="text-align: center; padding: 1rem; background: var(--glass); border-radius: 8px; margin: 1rem 0;"></div>
+                <p style="color: var(--gray-dark); font-size: 0.85rem; text-align: center;">Scan to register</p>
+            `;
+
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('eventModal').classList.add('show');
+
+            setTimeout(() => {
+                const qrUrl = (event.formUrl && /^https?:\/\//i.test(event.formUrl))
+                    ? event.formUrl
+                    : 'https://www.facebook.com/share/1Gnhdrgb2s/';
+                new QRCode(document.getElementById(`qrcode-${eventId}`), {
+                    text: qrUrl,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#5c4fff",
+                    colorLight: "#ffffff"
+                });
+            }, 100);
+        }
+
+        async function createBlogPost() {
+            const hint = document.getElementById('blogSaveHint');
+            if (hint) hint.textContent = '';
+            try {
+                if (!requireAdmin()) return;
+                const title = document.getElementById('blogTitle').value.trim();
+                const content = document.getElementById('blogContent').value.trim();
+                const icon = document.getElementById('blogIcon').value.trim();
+
+                if (!title || !content) {
+                    showToast('শিরোনাম ও বিবরণ পূরণ করুন', 'error');
+                    if (hint) hint.textContent = 'শিরোনাম ও বিবরণ আবশ্যক।';
+                    return;
+                }
+
+                let image = '';
+                const blogImg = document.getElementById('blogImageInput');
+                if (blogImg && blogImg.files && blogImg.files[0]) {
+                    try {
+                        let raw = await readImageFileAsDataURL(blogImg.files[0], 8 * 1024 * 1024);
+                        try {
+                            image = await compressDataUrlToJpeg(raw, 1000, 0.78);
+                        } catch (ce) {
+                            image = raw;
+                        }
+                    } catch (e) {
+                        showToast('সংবাদ ছবি ৮ MB এর নিচে রাখুন', 'error');
+                        return;
+                    }
+                }
+
+                blogPosts.unshift({
+                    id: Date.now(),
+                    title, content,
+                    icon: icon || '📰',
+                    image: image || '',
+                    date: new Date().toLocaleDateString('bn-BD')
+                });
+                try {
+                    persistSiteData();
+                } catch (e) {
+                    blogPosts.shift();
+                    showToast('সংরক্ষণ ব্যর্থ—স্টোরেজ পূর্ণ। ছবি/গ্যালারি কমিয়ে চেষ্টা করুন।', 'error');
+                    if (hint) hint.textContent = 'স্টোরেজ পূর্ণ।';
+                    return;
+                }
+                try {
+                    renderBlog();
+                } catch (re) {
+                    console.error(re);
+                }
+                loadAdminData();
+                document.getElementById('adminBlogForm').reset();
+                if (blogImg) blogImg.value = '';
+                const bp = document.getElementById('blogImagePreview');
+                if (bp) bp.innerHTML = '';
+                showToast('সংবাদ প্রকাশ হয়েছে!', 'success');
+                if (hint) hint.textContent = 'সফল। সংবাদ সেকশনে দেখুন।';
+
+                if (subscribers.length) {
+                    setTimeout(async () => {
+                        try {
+                            const msg = `হঠাৎ সংঘ — নতুন সংবাদ\n\n${title}\n\n${content}`;
+                            await notifyAllSubscribers('Hathat Sangh — ' + title, msg);
+                            showToast('সাবস্ক্রাইবারদের ইমেইল পাঠানো হয়েছে', 'success');
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    }, 100);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('সংবাদ সেভে ত্রুটি', 'error');
+            }
+        }
+
+        function deleteBlogPost(id) {
+            if (!requireAdmin()) return;
+            if (confirm('Delete this post?')) {
+                blogPosts = blogPosts.filter(p => p.id !== id);
+                persistSiteData();
+                renderBlog();
+                loadAdminData();
+                showToast('Post deleted', 'success');
+            }
+        }
+
+        function renderBlog() {
+            const grid = document.getElementById('blogGrid');
+            if (blogPosts.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--gray-dark); grid-column: 1 / -1;">No news posts yet.</p>';
+            } else {
+                grid.innerHTML = blogPosts.map(post => {
+                    const excerpt = escapeHtml((post.content || '').substring(0, 120)) + '…';
+                    const media = (post.image && String(post.image).startsWith('data:image'))
+                        ? `<img src="${post.image.replace(/"/g, '')}" alt="">`
+                        : escapeHtml(post.icon || '📰');
+                    return `
+                    <div class="blog-card">
+                        <div class="blog-card-image">${media}</div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-date">${escapeHtml(post.date)}</div>
+                            <h3 class="blog-card-title">${escapeHtml(post.title)}</h3>
+                            <p class="blog-card-excerpt">${excerpt}</p>
+                            <button type="button" class="read-more" onclick="showBlogFull(${post.id})" style="cursor: pointer; background: none; border: none; color: var(--indigo); font-size: 0.95rem;">আরও পড়ুন →</button>
+                            ${adminLoggedIn ? `<button type="button" class="btn-delete" onclick="deleteBlogPost(${post.id})" style="width: 100%; margin-top: 0.5rem;"><i class="fas fa-trash"></i></button>` : ''}
+                        </div>
+                    </div>
+                `;
+                }).join('');
+            }
+        }
+
+        function loadBlogPosts() {
+            if (blogPosts.length === 0 && !cloudPublicLoaded) {
+                blogPosts = [];
+                persistSiteData();
+                renderBlog();
+            }
+        }
+
+        function renderTeam() {
+            document.getElementById('teamScroll').innerHTML = DEFAULT_TEAM.map(member => {
+                const badgeClass = member.roleType === 'founder' ? 'founder' : 'member';
+                const badgeLabel = member.roleType === 'founder' ? 'প্রতিষ্ঠাতা' : 'সদস্য';
+                return `
+                <div class="member-card" onclick="showMemberProfile('${member.name.replace(/'/g, "\\'")}', '${member.role}', '${member.avatar}', '${member.bio.replace(/'/g, "\\'")}', '${JSON.stringify(member.badges).replace(/'/g, "\\'")}')" style="cursor: pointer;">
+                    <span class="role-badge ${badgeClass}">${badgeLabel}</span>
+                    <div class="member-avatar" title="নামের অক্ষর">${member.avatar}</div>
+                    <div class="member-name">${member.name}</div>
+                    <div class="member-role">${member.role}</div>
+                </div>
+            `}).join('');
+        }
+
+        function showUserProfile() {
+            const modal = document.getElementById('userProfileModal');
+            document.getElementById('userProfileContent').innerHTML = `
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <div class="member-name">Guest User</div>
+                    <div class="member-role">Member since ${new Date().toLocaleDateString()}</div>
+                </div>
+            `;
+            document.getElementById('modalOverlay').classList.add('show');
+            modal.classList.add('show');
+        }
+
+        function showMemberProfile(name, role, avatar, bio, badgesStr) {
+            try {
+                const badges = JSON.parse(badgesStr);
+                document.getElementById('userProfileContent').innerHTML = `
+                    <div class="member-card">
+                        <div class="member-avatar">${avatar}</div>
+                        <div class="member-name">${name}</div>
+                        <div class="member-role">${role}</div>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin: 1rem 0;">${bio}</p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                            ${badges.map(b => `<span style="background: rgba(92, 79, 255, 0.2); border: 1px solid var(--indigo); color: var(--indigo); padding: 0.3rem 0.6rem; border-radius: 12px; font-size: 0.8rem;">${b}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                document.getElementById('userProfileContent').innerHTML = `<p>Error loading profile</p>`;
+            }
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('userProfileModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+            ['eventModal', 'userProfileModal', 'adminLoginModal'].forEach(id => {
+                document.getElementById(id).classList.remove('show');
+            });
+        }
+
+        const CLUB_EMAIL = 'hathatsangha2016@gmail.com';
+        const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + encodeURIComponent(CLUB_EMAIL);
+
+        async function formSubmitPost(payload) {
+            const res = await fetch(FORMSUBMIT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+            const raw = await res.text();
+            let data = {};
+            try { data = raw ? JSON.parse(raw) : {}; } catch (_) {}
+            if (!res.ok) throw new Error(raw.slice(0, 200) || res.statusText);
+            if (data && (data.success === false || data.error)) throw new Error((data.error || data.message || raw).toString().slice(0, 200));
+            return data;
+        }
+
+        async function sendSubscriptionEmails(subscriberEmail) {
+            const welcomeBn = `প্রিয় সদস্য,
+
+হঠাৎ সংঘে সাবস্ক্রাইব করার জন্য ধন্যবাদ!
+
+আপনি এখন থেকে ইমেইলে পাবেন:
+• বার্ষিক সরস্বতী পূজার খবর
+• নতুন ইভেন্ট ও অনুষ্ঠানের আপডেট
+
+আমাদের WhatsApp গ্রুপ: https://chat.whatsapp.com/DzQtEQTqtrK6M9hUQVqLW5
+
+— হঠাৎ সংঘ (প্রতিষ্ঠা ২০১৬)`;
+
+            await formSubmitPost({
+                name: 'Newsletter — ' + subscriberEmail,
+                email: subscriberEmail,
+                message: 'নতুন সাবস্ক্রাইবার: ' + subscriberEmail + '\nসময়: ' + new Date().toISOString(),
+                _subject: 'Hathat Sangh — new subscriber',
+                _autoresponse: welcomeBn,
+                _template: 'table',
+                _captcha: 'false'
+            });
+        }
+
+        async function notifySubscriberByEmail(toEmail, subject, message) {
+            await formSubmitPost({
+                name: 'Hathat Sangh update',
+                email: toEmail,
+                message: message,
+                _subject: subject,
+                _autoresponse: message,
+                _template: 'table',
+                _captcha: 'false'
+            });
+        }
+
+        async function notifyAllSubscribers(subject, message) {
+            if (!subscribers.length) return;
+            for (const email of subscribers) {
+                try {
+                    await notifySubscriberByEmail(email, subject, message);
+                    await new Promise(r => setTimeout(r, 800));
+                } catch (e) { console.warn('Notify failed:', email, e); }
+            }
+        }
+
+        async function subscribeNewsletter(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value.trim().toLowerCase();
+            const statusEl = document.getElementById('newsletterStatus');
+            const submitBtn = document.getElementById('newsletterSubmitBtn');
+
+            if (!email) {
+                showToast('ইমেইল লিখুন', 'error');
+                return;
+            }
+
+            if (subscribers.includes(email)) {
+                showToast('আপনি ইতিমধ্যে সাবস্ক্রাইব করেছেন', 'warning');
+                statusEl.textContent = 'এই ইমেইল আগে থেকেই তালিকায় আছে।';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            statusEl.textContent = 'যুক্ত করা হচ্ছে...';
+
+            subscribers.push(email);
+            try {
+                persistSiteData();
+            } catch (err) {
+                subscribers.pop();
+                showToast('সংরক্ষণে সমস্যা (স্টোরেজ পূর্ণ?)। কিছু ছবি মুছে আবার চেষ্টা করুন।', 'error');
+                statusEl.textContent = '';
+                submitBtn.disabled = false;
+                return;
+            }
+
+            document.getElementById('newsletterEmail').value = '';
+            statusEl.textContent = 'তালিকায় যুক্ত হয়েছেন। ইমেইল পাঠানো হচ্ছে...';
+            showToast('সাবস্ক্রাইব তালিকায় সেভ হয়েছে', 'success');
+
+            try {
+                await sendSubscriptionEmails(email);
+                statusEl.textContent = 'সম্পন্ন! আপনার ইমেইলে নিশ্চিতকরণ চেক করুন (ও স্প্যাম ফোল্ডার)।';
+                showToast('ইমেইল পাঠানো হয়েছে', 'success');
+            } catch (err) {
+                console.error(err);
+                statusEl.textContent = 'তালিকায় আছেন। ইমেইল স্বয়ংক্রিয় পাঠানো ব্যর্থ—প্রথমবার হলে ' + CLUB_EMAIL + ' এ FormSubmit এক্টিভেশন চেক করুন।';
+                showToast('তালিকায় যুক্ত; ইমেইল পরে চেষ্টা করুন বা অ্যাডমিনকে জানান', 'warning');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function loadAdminData() {
+            if (!adminLoggedIn) return;
+            document.getElementById('adminPhotos').innerHTML = photos.map(photo => `
+                <div class="admin-item">
+                    <div class="admin-item-info">
+                        <div class="admin-item-title">${photo.caption}</div>
+                        <div class="admin-item-detail">${photo.uploadDate}</div>
+                    </div>
+                    <button class="btn-delete" onclick="deletePhoto(${photo.id})">Delete</button>
+                </div>
+            `).join('');
+
+            document.getElementById('adminEvents').innerHTML = events.map(event => `
+                <div class="admin-item">
+                    <div class="admin-item-info">
+                        <div class="admin-item-title">${event.name}</div>
+                        <div class="admin-item-detail">${event.date}</div>
+                    </div>
+                    <button class="btn-delete" onclick="deleteEvent(${event.id})">Delete</button>
+                </div>
+            `).join('');
+
+            document.getElementById('adminBlogs').innerHTML = blogPosts.map(post => `
+                <div class="admin-item">
+                    <div class="admin-item-info">
+                        <div class="admin-item-title">${post.title}</div>
+                        <div class="admin-item-detail">${post.date}</div>
+                    </div>
+                    <button class="btn-delete" onclick="deleteBlogPost(${post.id})">Delete</button>
+                </div>
+            `).join('');
+
+            document.getElementById('statPhotos').textContent = photos.length;
+            document.getElementById('statEvents').textContent = events.length;
+            document.getElementById('statBlogs').textContent = blogPosts.length;
+            document.getElementById('statSubscribers').textContent = subscribers.length;
+        }
+
+        function exportData() {
+            if (!requireAdmin()) return;
+            const json = JSON.stringify({ photos, events, blogPosts, subscribers }, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hathatsengh-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            showToast('Data exported!', 'success');
+        }
+
+        function importData(e) {
+            if (!requireAdmin()) return;
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    photos = data.photos || [];
+                    events = (data.events || []).map(ev => ({ ...ev, image: ev.image || '' }));
+                    blogPosts = (data.blogPosts || []).map(p => ({ ...p, image: p.image || '' }));
+                    subscribers = data.subscribers || [];
+                    persistSiteData();
+                    renderGallery();
+                    renderEvents();
+                    renderBlog();
+                    loadAdminData();
+                    showToast('Data imported!', 'success');
+                } catch (error) {
+                    showToast('Error importing data', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function generateReport() {
+            if (!requireAdmin()) return;
+            const report = `HATHAT SANGH - CLUB PORTAL REPORT\nGenerated: ${new Date().toLocaleString()}\n\n=== STATISTICS ===\nTotal Photos: ${photos.length}\nTotal Events: ${events.length}\nBlog Posts: ${blogPosts.length}\nNewsletter Subscribers: ${subscribers.length}\n\n=== EVENTS ===\n${events.map(e => `- ${e.name} (${e.date}): ${e.description}`).join('\n')}\n\n=== TEAM ===\n${DEFAULT_TEAM.map(m => `- ${m.name}: ${m.role}`).join('\n')}`;
+            
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hathatsengh-report-${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            showToast('Report generated!', 'success');
+        }
+
+        function clearAllData() {
+            if (!requireAdmin()) return;
+            if (confirm('⚠️ Delete ALL data? This cannot be undone!')) {
+                photos = [];
+                events = [];
+                blogPosts = [];
+                subscribers = [];
+                localStorage.clear();
+                persistSiteData();
+                renderGallery();
+                renderEvents();
+                renderBlog();
+                loadAdminData();
+                showToast('All data cleared', 'success');
+            }
+        }
+
+        function typewriterEffect() {
+            const text = "প্রতি বছর সরস্বতী পূজা · ২০১৬ থেকে";
+            const element = document.querySelector('.typewriter');
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    element.textContent = text.substring(0, index + 1);
+                    index++;
+                    setTimeout(type, 50);
+                }
+            }
+
+            setTimeout(type, 500);
+        }
+
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                let current = 0;
+                const increment = target / 200;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { 'success': 'check-circle', 'error': 'exclamation-circle', 'warning': 'exclamation-triangle' };
+            toast.innerHTML = `<i class="fas fa-${icons[type] || 'info-circle'}"></i> ${message}`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrolled / docHeight) * 100;
+            document.querySelector('.scroll-progress').style.width = scrollPercent + '%';
+        });
+    </script>
+</body>
+</html>
+
+
